@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Downloader — Download Anything Faster</title>
+  <meta name="description" content="Quick Downloader by Mudasir — Fast online video and audio downloader for MP4, WebM, YouTube, TikTok, Instagram, and direct media links." />
+  <meta name="keywords" content="Quick Downloader, Mudasir Quick Downloader, online video downloader, HD MP4 downloader" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Quick Downloader — Download Anything Faster" />
+  <meta property="og:description" content="Fast online video & audio downloader for mobile and PC browsers." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#downloader" class="brand">
+        <svg class="brand-logo" viewBox="0 0 108 108" width="40" height="40" aria-hidden="true">
+          <defs>
+            <linearGradient id="qdGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563EB" />
+              <stop offset="55%" stop-color="#7C3AED" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
+          <rect x="8" y="8" width="92" height="92" rx="22" fill="url(#qdGrad)" />
+          <path fill="#FFFFFF" d="M54 26c2.2 0 4 1.8 4 4v23.2l7.8-7.8c1.6-1.6 4.1-1.6 5.7 0 1.5 1.6 1.5 4.1 0 5.6L56.8 65.7c-1.5 1.5-4.1 1.5-5.6 0L36.5 51c-1.5-1.5-1.5-4 0-5.6 1.6-1.6 4.1-1.6 5.7 0l7.8 7.8V30c0-2.2 1.8-4 4-4z" />
+          <rect x="28" y="73" width="52" height="9" rx="4.5" fill="#E0F2FE" />
+        </svg>
+        <div>
+          <span class="brand-title">Quick Downloader</span>
+          <span class="brand-sub">High-Speed Web Engine</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#downloader">Downloader</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#history">History</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="serverStatusBadge" class="status-pill checking">
+          <span class="status-dot"></span>
+          <span id="serverStatusText">Checking...</span>
+        </span>
+        <button id="themeToggleBtn" class="icon-btn" title="Switch Dark / Light Theme" aria-label="Toggle Theme">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Downloader Section -->
+    <section id="downloader" class="hero">
+      <div class="container">
+        <div class="hero-badge">⚡ Lossless Streaming • Zero Compression • PC &amp; Mobile Web</div>
+        <h1 class="hero-title">Download Anything <span class="gradient-text">Faster.</span></h1>
+        <p class="hero-subtitle">
+          Paste any link from YouTube, Instagram, TikTok, Facebook, X, Reddit, Vimeo, or direct MP4/MP3 URLs to inspect real formats and download at full original quality.
+        </p>
+
+        <div class="glass-card downloader-box">
+          <div class="input-row">
+            <div class="input-wrapper">
+              <span class="input-icon">🔗</span>
+              <input
+                type="url"
+                id="urlInput"
+                placeholder="https://youtube.com/watch?v=... or https://instagram.com/reel/..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button id="clearBtn" class="clear-btn hidden" title="Clear link">✕</button>
+            </div>
+            <button id="pasteBtn" class="btn btn-outline">Paste</button>
+            <button id="analyzeBtn" class="btn btn-gradient">
+              <span>Analyze &amp; Download</span>
+            </button>
+          </div>
+
+          <div id="livePlatformRow" class="live-detect hidden">
+            <span id="livePlatformBadge" class="platform-pill"></span>
+            <span id="livePlatformHint" class="detect-hint"></span>
+          </div>
+
+          <!-- Loading State -->
+          <div id="loadingBox" class="state-box hidden">
+            <div class="spinner"></div>
+            <h3>Inspecting Media Metadata...</h3>
+            <p>Fetching thumbnail, title, and real downloadable qualities from server.</p>
+          </div>
+
+          <!-- Error State -->
+          <div id="errorBox" class="error-box hidden">
+            <div class="error-icon">⚠️</div>
+            <div>
+              <h3 id="errorTitle">Unable to Analyze Link</h3>
+              <p id="errorMessage"></p>
+            </div>
+          </div>
+
+          <!-- Result Panel -->
+          <div id="resultPanel" class="result-panel hidden">
+            <div class="media-preview">
+              <div class="thumb-wrap">
+                <img id="mediaThumb" src="" alt="Video thumbnail" class="hidden" />
+                <div id="thumbFallback" class="thumb-fallback">🎬</div>
+                <span id="mediaDuration" class="duration-tag hidden">00:00</span>
+              </div>
+              <div class="media-meta">
+                <span id="mediaPlatformTag" class="mini-badge">Platform</span>
+                <h2 id="mediaTitle">Video Title</h2>
+                <p id="mediaSourceText" class="source-link"></p>
+              </div>
+            </div>
+
+            <div class="options-header">
+              <h3>Available Formats &amp; Qualities</h3>
+              <span id="optionsCount" class="muted">0 options</span>
+            </div>
+
+            <div id="optionsList" class="options-grid"></div>
+          </div>
+        </div>
+
+        <div class="quick-stats">
+          <div class="stat-card">
+            <div class="stat-value">4K / HD</div>
+            <div class="stat-label">Original Quality Streams</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">MP4 &amp; Audio</div>
+            <div class="stat-label">Video + Audio Extraction</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Resumable</div>
+            <div class="stat-label">HTTP Range Streaming</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">100% Local</div>
+            <div class="stat-label">Private, No Ads or Tracking</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Platforms -->
+    <section id="platforms" class="section">
+      <div class="container">
+        <h2 class="section-title">Supported Sources</h2>
+        <p class="section-sub">Works with major video platforms and direct public media URLs.</p>
+        <div class="platforms-grid">
+          <div class="platform-card"><strong>YouTube</strong><span>Videos, Shorts &amp; Audio</span></div>
+          <div class="platform-card"><strong>Instagram</strong><span>Public Reels &amp; Videos</span></div>
+          <div class="platform-card"><strong>TikTok</strong><span>HD Videos &amp; Clips</span></div>
+          <div class="platform-card"><strong>Facebook</strong><span>Public Reels &amp; Watch</span></div>
+          <div class="platform-card"><strong>X (Twitter)</strong><span>Public Video Posts</span></div>
+          <div class="platform-card"><strong>Reddit</strong><span>Hosted Video &amp; Clips</span></div>
+          <div class="platform-card"><strong>Vimeo</strong><span>HD Public Streams</span></div>
+          <div class="platform-card"><strong>Direct Media</strong><span>MP4, WebM, MP3, PDF</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local History -->
+    <section id="history" class="section">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <h2 class="section-title">Recent History</h2>
+            <p class="section-sub">Saved privately in your browser — click any item to re-analyze.</p>
+          </div>
+          <button id="clearHistoryBtn" class="btn btn-outline btn-sm">Clear History</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Where do downloaded files save?</summary>
+            <p>Clicking any Download button triggers your browser's native downloader, saving the original video or audio file straight into your device's default <strong>Downloads</strong> folder.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why did Instagram or YouTube ask for login / cookies?</summary>
+            <p>Some platforms require an active session even on public reels. If needed, you can use the standalone Quick Downloader Android app for on-device extraction.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I open this website on my phone too?</summary>
+            <p>Yes! It is fully responsive and works on any mobile or desktop browser over Wi-Fi or mobile data.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Quick Downloader • Built by Mudasir</span>
+      <span class="muted">FastAPI + yt-dlp + Native Streaming Engine</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
